@@ -1,0 +1,60 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Intern Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #eef2f3;
+    }
+    .card {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f0f0f0;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome, <span id="name">Intern</span> 👋</h1>
+    <p><strong>Referral Code:</strong> <span id="referral">yourcode2025</span></p>
+    <p><strong>Total Donations Raised:</strong> ₹<span id="donations">0</span></p>
+
+    <h2>Rewards Unlocked</h2>
+    <ul>
+      <li>🎖️ Starter Badge</li>
+      <li>📜 Certificate after ₹5000</li>
+    </ul>
+  </div>
+
+  <script>
+    const name = localStorage.getItem('internName');
+    if (name) {
+      document.getElementById('name').innerText = name;
+      document.getElementById('referral').innerText = name.toLowerCase() + "2025";
+      document.getElementById('donations').innerText = "3500";
+    } else {
+      window.location.href = "login.html"; // go back if no name
+    }
+  </script>
+</body>
+</html>
